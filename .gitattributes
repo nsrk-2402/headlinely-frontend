@@ -1,0 +1,28 @@
+# Handle line endings automatically for cross-OS compatibility
+* text=auto eol=lf
+
+# Ensure consistent diff/merge behavior for common files
+*.ts diff=typescript
+*.tsx diff=typescript
+*.js diff=javascript
+*.jsx diff=javascript
+*.css diff=css
+*.scss diff=css
+*.html diff=html
+*.json diff=json
+*.md diff=markdown
+*.yml diff=yaml
+*.yaml diff=yaml
+
+# Mark lockfiles as text for clean diffs
+package-lock.json text
+yarn.lock text
+pnpm-lock.yaml text
+
+# Prevent GitHub from classifying your repo as mostly CSS
+*.css linguist-vendored
+*.scss linguist-vendored
+
+# Ignore generated files in GitHub language stats
+dist/* linguist-generated
+build/* linguist-generated
