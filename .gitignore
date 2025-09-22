@@ -99,6 +99,9 @@ dist
 # Sveltekit cache directory
 .svelte-kit/
 
+# tanstack
+.tanstack/
+
 # vitepress build output
 **/.vitepress/dist
 

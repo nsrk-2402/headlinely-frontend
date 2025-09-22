@@ -199,7 +199,9 @@ function Sidebar({
             <SheetTitle>Sidebar</SheetTitle>
             <SheetDescription>Displays the mobile sidebar.</SheetDescription>
           </SheetHeader>
-          <div className="flex h-full w-full flex-col">{children}</div>
+          {/* <div className="flex h-full w-full flex-col">{children}</div> */}
+          <div className="flex h-full w-full flex-col" data-state="expanded" data-collapsible="">
+            {children}</div>
         </SheetContent>
       </Sheet>
     )
@@ -215,7 +217,7 @@ function Sidebar({
       data-slot="sidebar"
     >
       {/* This is what handles the sidebar gap on desktop */}
-      <div
+      {/* <div
         data-slot="sidebar-gap"
         className={cn(
           "relative w-(--sidebar-width) bg-transparent transition-[width] duration-200 ease-linear",
@@ -225,8 +227,18 @@ function Sidebar({
             ? "group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4)))]"
             : "group-data-[collapsible=icon]:w-(--sidebar-width-icon)"
         )}
-      />
+      /> */}
       <div
+  data-slot="sidebar-gap"
+  className={cn(
+    "relative transition-[width] duration-200 ease-linear",
+    state === "collapsed"
+      ? "w-[var(--sidebar-width-icon)]" // ← icon-only width
+      : "w-[var(--sidebar-width)]",     // ← expanded width
+    className
+  )}
+/>
+      {/* <div
         data-slot="sidebar-container"
         className={cn(
           "fixed inset-y-0 z-10 hidden h-svh w-(--sidebar-width) transition-[left,right,width] duration-200 ease-linear md:flex",
@@ -240,7 +252,17 @@ function Sidebar({
           className
         )}
         {...props}
-      >
+      > */}
+      <div
+  data-slot="sidebar-container"
+  className={cn(
+    "fixed inset-y-0 z-10 flex h-full transition-[width] duration-200 ease-linear md:flex",
+    state === "collapsed"
+      ? "w-[var(--sidebar-width-icon)]"
+      : "w-[var(--sidebar-width)]",
+    className
+  )}
+>
         <div
           data-sidebar="sidebar"
           data-slot="sidebar-inner"
